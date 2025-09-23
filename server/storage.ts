@@ -21,8 +21,7 @@ import {
   config,
 } from "@shared/schema";
 
-const DATABASE_URL = process.env.DATABASE_URL || 
-  'postgresql://postgres.yrlosdxiptyzzlhvkero:service_rolesecret@aws-0-us-east-1.pooler.supabase.com:6543/postgres';
+const DATABASE_URL = process.env.DATABASE_URL!;
 
 const client = postgres(DATABASE_URL, { prepare: false });
 const db = drizzle(client, { 
