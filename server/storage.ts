@@ -296,7 +296,7 @@ export class SupabaseStorage implements IStorage {
 
   async getUserArticlesCount(userId: string, date?: Date): Promise<number> {
     try {
-      let query = db.select().from(userArticles).where(eq(userArticles.userId, userId));
+      const conditions = [eq(userArticles.userId, userId)];
       
       if (date) {
         const startOfDay = new Date(date);
@@ -304,14 +304,11 @@ export class SupabaseStorage implements IStorage {
         const endOfDay = new Date(date);
         endOfDay.setHours(23, 59, 59, 999);
         
-        query = query.where(and(
-          eq(userArticles.userId, userId),
-          gte(userArticles.readAt, startOfDay),
-          lte(userArticles.readAt, endOfDay)
-        ));
+        conditions.push(gte(userArticles.readAt, startOfDay));
+        conditions.push(lte(userArticles.readAt, endOfDay));
       }
       
-      const result = await query;
+      const result = await db.select().from(userArticles).where(and(...conditions));
       return result.length;
     } catch (error) {
       console.error('Error getting user articles count:', error);
@@ -334,9 +331,10 @@ export class SupabaseStorage implements IStorage {
       const existingConfig = await this.getConfig();
       
       if (existingConfig) {
+        const mergedSettings = { ...(existingConfig.settings as any), ...settings };
         const result = await db.update(config)
           .set({
-            settings: { ...existingConfig.settings, ...settings },
+            settings: mergedSettings,
             updatedAt: new Date(),
           })
           .where(eq(config.id, 'default'))

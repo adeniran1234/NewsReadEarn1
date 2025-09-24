@@ -226,7 +226,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Check daily limit
       const config = await storage.getConfig();
-      const dailyLimit = config?.settings?.dailyArticleLimit || 50;
+      const dailyLimit = (config?.settings as any)?.dailyArticleLimit || 50;
       const todayCount = await storage.getUserArticlesCount(userId, new Date());
       
       if (todayCount >= dailyLimit) {
@@ -239,7 +239,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "User not found" });
       }
       
-      const pointsEarned = config?.settings?.pointsPerArticle || 10;
+      const pointsEarned = (config?.settings as any)?.pointsPerArticle || 10;
       
       // Create user article record
       await storage.createUserArticle({
@@ -288,8 +288,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       const config = await storage.getConfig();
-      const pointsToUsdtRate = config?.settings?.pointsToUsdtRate || 1000;
-      const minimumWithdrawal = config?.settings?.minimumWithdrawal || 5;
+      const pointsToUsdtRate = (config?.settings as any)?.pointsToUsdtRate || 1000;
+      const minimumWithdrawal = (config?.settings as any)?.minimumWithdrawal || 5;
       
       // Check if user has enough points
       const requiredPoints = parseFloat(data.usdt) * pointsToUsdtRate;
