@@ -34,7 +34,7 @@ export default function Dashboard() {
   }, [isAuthenticated, navigate]);
 
   // Fetch articles
-  const { data: articles = [], isLoading: articlesLoading } = useQuery({
+  const { data: articles = [], isLoading: articlesLoading } = useQuery<NewsArticle[]>({
     queryKey: ['/api/articles', user?.country, selectedCategory],
     enabled: !!user,
   });
@@ -185,7 +185,7 @@ export default function Dashboard() {
               </div>
             ))}
           </div>
-        ) : articles.length === 0 ? (
+        ) : (articles as NewsArticle[]).length === 0 ? (
           <Card>
             <CardContent className="p-8 text-center">
               <p className="text-muted-foreground">No articles available</p>
@@ -201,7 +201,7 @@ export default function Dashboard() {
           </Card>
         ) : (
           <div className="space-y-4">
-            {articles.map((article: NewsArticle) => (
+            {(articles as NewsArticle[]).map((article: NewsArticle) => (
               <Card 
                 key={article.id} 
                 className="cursor-pointer hover:shadow-md transition-shadow"
