@@ -6,10 +6,10 @@ export default function BottomNavigation() {
   const [location, navigate] = useLocation();
 
   const navItems = [
-    { path: '/dashboard', icon: Home, label: 'Home' },
-    { path: '/dashboard', icon: Newspaper, label: 'News' },
-    { path: '/withdraw', icon: Wallet, label: 'Withdraw' },
-    { path: '/profile', icon: User, label: 'Profile' },
+    { id: 'home', path: '/dashboard', icon: Home, label: 'Home' },
+    { id: 'news', path: '/dashboard', icon: Newspaper, label: 'News' },
+    { id: 'withdraw', path: '/withdraw', icon: Wallet, label: 'Withdraw' },
+    { id: 'profile', path: '/profile', icon: User, label: 'Profile' },
   ];
 
   return (
@@ -21,7 +21,7 @@ export default function BottomNavigation() {
           
           return (
             <Button
-              key={item.path}
+              key={item.id}
               variant="ghost"
               size="sm"
               className={`flex flex-col items-center space-y-1 h-auto py-2 ${
