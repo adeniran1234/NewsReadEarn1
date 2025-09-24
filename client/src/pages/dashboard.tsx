@@ -36,6 +36,18 @@ export default function Dashboard() {
   // Fetch articles
   const { data: articles = [], isLoading: articlesLoading } = useQuery<NewsArticle[]>({
     queryKey: ['/api/articles', user?.country, selectedCategory],
+    queryFn: async () => {
+      const country = user?.country || 'US';
+      const category = selectedCategory === 'all' ? '' : selectedCategory;
+      const params = new URLSearchParams({ country });
+      if (category) params.append('category', category);
+      
+      const response = await fetch(`/api/articles?${params.toString()}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch articles');
+      }
+      return response.json();
+    },
     enabled: !!user,
   });
 
@@ -63,6 +75,13 @@ export default function Dashboard() {
     enabled: !!user?.id,
   });
   
+  // Auto-sync articles when user first loads dashboard
+  useEffect(() => {
+    if (user && articles.length === 0 && !articlesLoading) {
+      syncNewsMutation.mutate();
+    }
+  }, [user, articles.length, articlesLoading]);
+
   // Calculate today's stats
   const remainingArticles = Math.max(0, 50 - todayCount);
   const usdtValue = ((user?.points || 0) / 1000).toFixed(2);

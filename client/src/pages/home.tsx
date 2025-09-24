@@ -44,10 +44,19 @@ export default function Home() {
       const response = await apiRequest('POST', '/api/auth/login', data);
       return response.json();
     },
-    onSuccess: (user) => {
+    onSuccess: async (user) => {
       login(user);
       navigate('/dashboard');
       toast({ title: 'Welcome back!', description: 'You have successfully logged in.' });
+      
+      // Auto-sync articles for user's country
+      try {
+        await apiRequest('POST', '/api/articles/sync', { 
+          country: user.country || 'US' 
+        });
+      } catch (error) {
+        console.log('Auto-sync failed, will try later:', error);
+      }
     },
     onError: (error: any) => {
       toast({ title: 'Login failed', description: error.message, variant: 'destructive' });
@@ -60,10 +69,19 @@ export default function Home() {
       const response = await apiRequest('POST', '/api/auth/register', registerData);
       return response.json();
     },
-    onSuccess: (user) => {
+    onSuccess: async (user) => {
       login(user);
       navigate('/dashboard');
       toast({ title: 'Account created!', description: 'Welcome to Read2Earn.' });
+      
+      // Auto-sync articles for new user's country
+      try {
+        await apiRequest('POST', '/api/articles/sync', { 
+          country: user.country || 'US' 
+        });
+      } catch (error) {
+        console.log('Auto-sync failed, will try later:', error);
+      }
     },
     onError: (error: any) => {
       toast({ title: 'Registration failed', description: error.message, variant: 'destructive' });
