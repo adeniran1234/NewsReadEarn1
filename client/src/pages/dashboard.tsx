@@ -53,9 +53,18 @@ export default function Dashboard() {
     },
   });
 
+  // Fetch today's reading count
+  const { data: todayCount = 0 } = useQuery<number>({
+    queryKey: ['/api/user-articles/today', user?.id],
+    queryFn: async () => {
+      const response = await fetch(`/api/user-articles/today/${user?.id}`);
+      return response.json();
+    },
+    enabled: !!user?.id,
+  });
+  
   // Calculate today's stats
-  const todayArticles = 12; // This would come from API
-  const remainingArticles = 50 - todayArticles;
+  const remainingArticles = Math.max(0, 50 - todayCount);
   const usdtValue = ((user?.points || 0) / 1000).toFixed(2);
 
   if (!user) {
@@ -102,7 +111,7 @@ export default function Dashboard() {
         {/* Quick Stats */}
         <div className="grid grid-cols-3 gap-3 mb-6">
           <div className="bg-card border border-border rounded-lg p-3 text-center">
-            <div className="text-lg font-semibold" data-testid="text-today-count">{todayArticles}</div>
+            <div className="text-lg font-semibold" data-testid="text-today-count">{todayCount}</div>
             <div className="text-xs text-muted-foreground">Today</div>
           </div>
           <div className="bg-card border border-border rounded-lg p-3 text-center">

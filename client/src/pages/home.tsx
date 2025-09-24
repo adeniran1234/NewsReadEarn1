@@ -127,27 +127,6 @@ export default function Home() {
           </Button>
         </div>
 
-        {/* Sample News Preview */}
-        <div className="mt-8 pb-8">
-          <h3 className="font-semibold mb-4">Latest News</h3>
-          <Card>
-            <CardContent className="p-4">
-              <img 
-                src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200" 
-                alt="Technology news" 
-                className="w-full h-32 object-cover rounded-lg mb-3"
-              />
-              <h4 className="font-medium text-sm mb-1">Tech Industry Sees Major Growth</h4>
-              <p className="text-muted-foreground text-xs mb-2">
-                Technology sector reports unprecedented expansion...
-              </p>
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span>2 hours ago</span>
-                <span className="text-secondary font-medium">+10 points</span>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
       </div>
     );
   }

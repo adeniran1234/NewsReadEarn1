@@ -358,6 +358,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // User articles count for today
+  app.get("/api/user-articles/today/:userId", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      const today = new Date();
+      const count = await storage.getUserArticlesCount(userId, today);
+      res.json(count);
+    } catch (error: any) {
+      console.error('Get today count error:', error);
+      res.status(500).json({ message: error.message || "Failed to get today count" });
+    }
+  });
+
   // Config management
   app.get("/api/admin/config", async (req, res) => {
     try {
